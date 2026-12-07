@@ -45,7 +45,7 @@ RUN chmod 0755 /tmp/orca-linux.AppImage \
     && rm -f /tmp/orca-linux.AppImage \
     && test -x /opt/orca/orca-ide
 
-RUN useradd --create-home --uid 1000 --shell /usr/sbin/nologin orca \
+RUN useradd --create-home --uid 10001 --shell /usr/sbin/nologin orca \
     && mkdir -p /var/lib/orca /srv/repos \
     && chown -R orca:orca /var/lib/orca /srv/repos /opt/orca
 
