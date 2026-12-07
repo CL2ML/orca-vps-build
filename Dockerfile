@@ -6,20 +6,19 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends \
        ca-certificates \
        git \
-       libasound2 \
-       libatk-bridge2.0-0 \
-       libatk1.0-0 \
+       libasound2t64 \
+       libatk-bridge2.0-0t64 \
+       libatk1.0-0t64 \
        libc6 \
        libcairo2 \
-       libcups2 \
+       libcups2t64 \
        libdbus-1-3 \
        libdrm2 \
        libgbm1 \
-       libglib2.0-0 \
-       libgtk-3-0 \
-       libnss3 \
-       libnotify4 \
+       libglib2.0-0t64 \
+       libgtk-3-0t64 \
        libnspr4 \
+       libnss3 \
        libpango-1.0-0 \
        libpangocairo-1.0-0 \
        libsecret-1-0 \
@@ -33,7 +32,7 @@ RUN apt-get update \
        libxrandr2 \
        libxshmfence1 \
        libxtst6 \
-       libfuse2 \
+       libfuse2t64 \
        openssh-client \
        squashfs-tools \
        xvfb \
