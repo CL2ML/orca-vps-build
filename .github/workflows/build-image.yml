@@ -43,7 +43,7 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/cl2ml/orca-vps-build:v1.4.294
-            ghcr.io/cl2ml/orca-vps-build:sha-${{ github.sha }}
+            ghcr.io/cl2ml/orca-vps-build-public:v1.4.294
+            ghcr.io/cl2ml/orca-vps-build-public:sha-${{ github.sha }}
           provenance: true
           sbom: true
