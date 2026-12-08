@@ -17,15 +17,15 @@ jobs:
       - name: Checkout build repository
         uses: actions/checkout@v4
 
-      - name: Download pinned official Orca release
+      - name: Download pinned official Orca headless server
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download v1.4.294 \
+          gh release download v1.4.299 \
             --repo stablyai/orca \
-            --pattern 'orca-linux.AppImage' \
+            --pattern 'orca-server-linux-x64.tar.gz' \
             --dir .
-          echo 'd3fcce252ed6c708f08bcd057f45a2e14e00b375461fab5f389b7ff20694b053  orca-linux.AppImage' | sha256sum --check
+          echo '76dd881e536d2d4ea5355f6ed7299538424cd43b6ce6bd13c7386117ea0eb53d  orca-server-linux-x64.tar.gz' | sha256sum --check
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
@@ -43,7 +43,7 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/cl2ml/orca-vps-build-public:v1.4.294-headless1
+            ghcr.io/cl2ml/orca-vps-build-public:v1.4.299-server1
             ghcr.io/cl2ml/orca-vps-build-public:sha-${{ github.sha }}
           provenance: true
           sbom: true
