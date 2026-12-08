@@ -26,10 +26,7 @@ RUN apt-get update \
 COPY orca-server-linux-x64.tar.gz /tmp/orca-server.tar.gz
 RUN mkdir -p /opt/orca \
     && tar -xzf /tmp/orca-server.tar.gz -C /opt/orca \
-    && rm -f /tmp/orca-server.tar.gz \
-    && ORCA_BIN="$(find /opt/orca -type f -name orca -perm -u+x | head -n 1)" \
-    && test -n "$ORCA_BIN" \
-    && printf '%s\n' "$ORCA_BIN" > /opt/orca/bin-path
+    && rm -f /tmp/orca-server.tar.gz
 
 RUN useradd --create-home --uid 10001 --shell /usr/sbin/nologin orca \
     && mkdir -p /var/lib/orca /srv/repos \
