@@ -7,6 +7,8 @@ RUN apt-get update \
        ca-certificates \
        git \
        openssh-client \
+       nodejs \
+       npm \
        libasound2t64 \
        libdbus-1-3 \
        libgbm1 \
@@ -21,7 +23,11 @@ RUN apt-get update \
        libxfixes3 \
        libxrandr2 \
        tar \
-    && rm -rf /var/lib/apt/lists/*
+    && npm install --global @anthropic-ai/claude-code @openai/codex @opencode/cli \
+    && claude --version \
+    && codex --version \
+    && opencode --version \
+    && rm -rf /var/lib/apt/lists/* /root/.npm
 
 COPY orca-server-linux-x64.tar.gz /tmp/orca-server.tar.gz
 RUN mkdir -p /opt/orca \
